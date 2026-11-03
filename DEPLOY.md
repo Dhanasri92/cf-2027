@@ -1,28 +1,44 @@
-# CF 2027 — standalone production build
+# CF 2027 — standalone static site
 
 Static site. No build step. `index.html` is the root app at `/`.
 
 ```
-index.html          page shell (fonts, React 18.3.1 from jsDelivr with unpkg fallback)
-app/app.js.gz       the full site (components + runtime), gzip, unpacked in the browser
+index.html          page shell (fonts, React 18.3.1 from jsDelivr with unpkg fallback, SRI-pinned)
+app/app.js          the full site: component templates (window.__COMPS), logic (window.__CLS)
+                    and the small template runtime that mounts it into #app
 assets/*.webp       bird emblem pieces (14), emblem, CBIT + DDC logos (lossless)
-vercel.json         cache headers
+vercel.json         security headers (CSP etc.) and cache headers
 ```
 
-## Option A: Vercel CLI (fastest, about 1 minute)
-```
-cd cf-2027
-npx vercel@latest login          # once
-npx vercel@latest deploy --prod  # accept defaults: project name "cf-2027", no build command, output "."
-```
-The live URL will be https://cf-2027.vercel.app (or cf-2027-<suffix>.vercel.app if the name is taken).
+Vercel compresses `app/app.js` on the fly, so it is kept readable in the repo.
 
-## Option B: GitHub
-1. Push the contents of this folder to a new repo (e.g. `cf-2027`).
-2. In Vercel, choose Add New, then Project, and import the repo.
-3. Set Framework Preset to "Other". Leave Build Command empty and set Output Directory to `.`.
-4. Deploy.
+## Editing notes
+- Templates live as strings in `window.__COMPS.Main.tpl` / `window.__COMPS.Sections.tpl`;
+  `{{path}}` bindings resolve against each class's `renderVals()`.
+- Any new inline `<script>` in `index.html` needs its sha256 added to the CSP `script-src`
+  in `vercel.json`, or the browser will block it. New third-party origins need adding there too.
+- If the React version changes, update both the URLs and the `integrity` hashes (same hash for
+  jsDelivr and unpkg, since they serve the same npm file).
 
-## Make it publicly viewable
-In Vercel, open Project Settings, then Deployment Protection. If Vercel Authentication covers production,
-set it to "Standard Protection" or turn it off. Otherwise visitors are asked to log in.
+## Protected preview (recommended before any production release)
+The folder is linked to the Vercel project `cf-2027` (`.vercel/project.json`, not committed).
+Vercel Authentication is on for all deployment URLs except custom domains, so a preview is only
+viewable by signed-in members of the Vercel team.
+
+```
+npx vercel@latest deploy          # preview deployment, no --prod
+```
+
+The command prints a `*.vercel.app` preview URL. Share it only with team members, or create a
+Shareable Link in the deployment's Share menu for a specific reviewer.
+
+Note: the CSP does not allow the Vercel Toolbar (vercel.live), so preview comments are off.
+Add `https://vercel.live` to `script-src`, `connect-src` and `frame-src` if you want them.
+
+## Production
+Only after the preview is approved:
+```
+npx vercel@latest deploy --prod
+```
+Making the site public means changing Project Settings → Deployment Protection, which is a
+separate, deliberate decision.

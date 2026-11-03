@@ -1,1 +1,6 @@
 DEPLOY.md
+.claude
+.gitattributes
+src
+tools
+docs
