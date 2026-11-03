@@ -2,7 +2,6 @@
 <section id="about" aria-labelledby="about-h" style="position: relative; scroll-margin-top: 72px; padding: clamp(112px, 13cqi, 190px) var(--padr) clamp(88px, 10cqi, 150px) var(--padx)">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(56px, 8cqi, 120px)">
 <div data-sp="e" style="display: flex; flex-direction: column; gap: 24px">
-<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #9CCFEA; opacity: clamp(0, var(--e, 1) * 4, 1)">About CyberFest</span>
 <h2 id="about-h" aria-label="A national-level conclave for people who learn security by doing it." style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(36px, 7.6cqi, 118px); line-height: 0.96; font-weight: 600; letter-spacing: -0.05em">
 <span aria-hidden="true" style="display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em">
 <span style="display: block; transform: translateY(calc(clamp(0, 1 - (var(--e, 1) - 0.04) * 3.2, 1) * 110%))">A national-level</span>
@@ -74,7 +73,6 @@
 <section id="event" aria-labelledby="event-h" style="position: relative; scroll-margin-top: 72px; padding: clamp(96px, 11cqi, 160px) var(--padr) clamp(96px, 11cqi, 160px) var(--padx); background: #0A0B0E; border-top: 1px solid rgba(236,239,243,0.07)">
 <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: {{ev.grid}}; gap: {{ev.gap}}; align-items: start">
 <div data-sp="e" style="position: {{ev.stick}}; top: {{ev.top}}; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #9CCFEA; opacity: clamp(0, var(--e, 1) * 4, 1)">Event details</span>
 <h2 id="event-h" aria-label="The essentials." style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(44px, 4.2cqi, 72px); line-height: 0.95; font-weight: 600; letter-spacing: -0.05em">
 <span aria-hidden="true" style="display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em">
 <span style="display: block; transform: translateY(calc(clamp(0, 1 - (var(--e, 1) - 0.04) * 3.2, 1) * 110%))">The</span>
@@ -83,7 +81,7 @@
 <span style="display: block; transform: translateY(calc(clamp(0, 1 - (var(--e, 1) - 0.1) * 3.2, 1) * 110%))">essentials.</span>
 </span>
 </h2>
-<p style="margin: 0; max-width: 400px; font-size: 18px; line-height: 1.6; color: #B9C1CC; text-wrap: pretty; opacity: clamp(0, (var(--e, 1) - 0.25) * 3, 1)">What is confirmed for 2027, and what is still to come. Each fact lights up as you read down the line.</p>
+<p style="margin: 0; max-width: 400px; font-size: 18px; line-height: 1.6; color: #B9C1CC; text-wrap: pretty; opacity: clamp(0, (var(--e, 1) - 0.25) * 3, 1)">What is confirmed for 2027, and what is still to come.</p>
 </div>
 <div style="min-width: 0; display: flex; flex-direction: column">
 <div data-sp="e" role="note" aria-label="Status key" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding: 0 0 18px {{ev.indent}}px; border-bottom: 1px solid rgba(236,239,243,0.12); font-size: 15px; color: #A3ACB8; opacity: clamp(0, var(--e, 1) * 3, 1)">
@@ -102,7 +100,7 @@
 </span>
 <dl style="margin: 0">
 <sc-for list="{{evRows}}" as="r" hint-placeholder-count="10">
-<div data-sp="e" style="position: relative; display: grid; grid-template-columns: {{ev.cols}}; column-gap: 24px; row-gap: 4px; align-items: start; padding: 22px 0; border-bottom: {{r.border}}; opacity: calc(0.6 + 0.4 * clamp(0, (var(--e, 1) - 0.3) * 2.5, 1))">
+<div data-sp="e" style="position: relative; display: grid; grid-template-columns: {{ev.cols}}; column-gap: 24px; row-gap: 4px; align-items: start; padding: 22px 0; border-bottom: {{r.border}}; opacity: calc(0.85 + 0.15 * clamp(0, (var(--e, 1) - 0.3) * 2.5, 1))">
 <span aria-hidden="true" style="position: absolute; left: -{{ev.indent}}px; top: {{ev.dotTop}}px; width: 9px; height: 9px; border-radius: 50%; border: 1px solid #9CCFEA; box-sizing: border-box; background: {{r.dot}}">
 </span>
 <dt style="margin: 0; padding-top: {{ev.dtPad}}px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 20px; color: #8B95A3">{{r.k}}</dt>
@@ -128,6 +126,24 @@
 <p style="margin: 0; font-size: 17px; font-weight: 500; letter-spacing: 0.01em; color: #9CCFEA; opacity: clamp(0, (var(--e, 1) - 0.35) * 3, 1)">Think. Break. Solve.</p>
 </div>
 <div data-sp="e" style="grid-area: list; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-self: start">
+<sc-if value="{{ctf.narrow}}">
+<div aria-hidden="true" style="position: sticky; top: 56px; z-index: 2; margin: 0 calc(-1 * var(--padr)) 0 calc(-1 * var(--padx)); padding: 10px 0 8px; background: #060709">
+<div style="position: relative; width: 100%; margin-left: 0; aspect-ratio: 1312 / 887; overflow: hidden">
+<sc-for list="{{ghostR}}" as="g">
+<span style="position: absolute; left: {{g.l}}; top: {{g.tp}}; width: {{g.w}}; height: {{g.h}}; background-color: #12161B; -webkit-mask-image: {{g.src}}; mask-image: {{g.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat"></span>
+</sc-for>
+<sc-for list="{{bodyL}}" as="b">
+<span style="position: absolute; left: {{b.l}}; top: {{b.tp}}; width: {{b.w}}; height: {{b.h}}; background: {{b.bg}}; -webkit-mask-image: {{b.src}}; mask-image: {{b.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; opacity: clamp(0, var(--e, 1) * 3, 1)"></span>
+</sc-for>
+<sc-for list="{{wingL}}" as="f">
+<span style="position: absolute; left: {{f.l}}; top: {{f.tp}}; width: {{f.w}}; height: {{f.h}}; background: {{f.bg}}; -webkit-mask-image: {{f.src}}; mask-image: {{f.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; opacity: clamp(0, (var(--e, 1) - {{f.d}}) * 4, 1)"></span>
+</sc-for>
+<sc-for list="{{wingL}}" as="f">
+<span style="position: absolute; left: {{f.cx}}; top: {{f.cy}}; transform: translate(-50%, -50%); font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 600; color: #060709; opacity: {{f.tag}}">{{f.n}}</span>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; opacity: clamp(0, var(--e, 1) * 3, 1)">
 <h3 style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Expected categories</h3>
 <span style="font-size: 14px; color: #8B95A3">Final list confirmed with the rules</span>
@@ -135,9 +151,9 @@
 <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: {{ctf.listCols}}; column-gap: 20px; border-bottom: 1px solid rgba(236,239,243,0.12)">
 <sc-for list="{{cats}}" as="c">
 <li style="min-width: 0; border-top: 1px solid {{c.rule}}; transition: border-color .3s ease">
-<button type="button" class="cf-btn" aria-pressed="{{c.pressed}}" aria-controls="ctf-readout" onClick="{{c.pick}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{catOff}}" style="width: 100%; min-height: 50px; display: flex; align-items: baseline; gap: 14px; padding: {{ctf.rowPad}}px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer">
+<button type="button" class="cf-btn" aria-current="{{c.current}}" aria-controls="ctf-readout" onClick="{{c.pick}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{catOff}}" style="width: 100%; min-height: 50px; display: flex; align-items: baseline; gap: 14px; padding: {{ctf.rowPad}}px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer">
 <span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: {{c.numColor}}; transition: color .3s ease">{{c.n}}</span>
-<span style="flex: 1 1 auto; min-width: 0; font-size: {{ctf.nameSize}}px; line-height: 1.25; font-weight: 500; color: {{c.color}}; transition: color .3s ease">{{c.label}}</span>
+<span style="flex: 1 1 auto; min-width: 0; font-size: {{ctf.nameSize}}px; line-height: 1.25; font-weight: 500; color: {{c.color}}; transition: color .3s ease">{{c.label}}<span class="sr-only">{{c.sr}}</span></span>
 <span aria-hidden="true" style="font-size: 15px; color: #ECEFF3; opacity: {{c.mark}}; transition: opacity .3s ease">&#10003;</span>
 </button>
 </li>
@@ -145,18 +161,9 @@
 </ul>
 <div id="ctf-readout" aria-live="polite" style="display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: start; margin-top: 12px; min-height: 104px">
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 64px">
-<sc-if value="{{ctf.mini}}">
-<div aria-hidden="true" style="position: relative; width: 92px; aspect-ratio: 1003 / 887; margin-bottom: 8px">
-<sc-for list="{{miniB}}" as="b">
-<span style="position: absolute; left: {{b.l}}; top: {{b.tp}}; width: {{b.w}}; height: {{b.h}}; background: {{b.bg}}; background-size: 4px 4px; -webkit-mask-image: {{b.src}}; mask-image: {{b.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat"></span>
-</sc-for>
-<sc-for list="{{miniL}}" as="f">
-<span style="position: absolute; left: {{f.l}}; top: {{f.tp}}; width: {{f.w}}; height: {{f.h}}; background: {{f.bg}}; background-size: 4px 4px; -webkit-mask-image: {{f.src}}; mask-image: {{f.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat"></span>
-</sc-for>
-</div>
-</sc-if>
-<span style="font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 48px; line-height: 0.85; font-weight: 600; letter-spacing: -0.05em; color: #9CCFEA">{{ctf.count}}<span style="color: #7A8494">/6</span></span>
-<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #8B95A3">explored</span>
+<span style="font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 48px; line-height: 0.85; font-weight: 600; letter-spacing: -0.05em; color: #9CCFEA" aria-hidden="true">{{ctf.count}}<span style="color: #7A8494">/6</span></span>
+<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: #8B95A3" aria-hidden="true">explored</span>
+<span class="sr-only">{{ctf.count}} of 6 categories explored.</span>
 </div>
 <sc-if value="{{ctf.has}}">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">
@@ -172,7 +179,8 @@
 </sc-if>
 </div>
 </div>
-<div data-sp="e" aria-hidden="true" style="grid-area: art; min-width: 0; align-self: center">
+<sc-if value="{{ctf.wide}}">
+<div data-sp="e" aria-hidden="true" style="grid-area: art; min-width: 0; align-self: start; padding-top: 28px">
 <div style="position: relative; width: {{ctf.artW}}; margin-left: {{ctf.artL}}; aspect-ratio: 1312 / 887; overflow: hidden">
 <sc-for list="{{ghostR}}" as="g">
 <span style="position: absolute; left: {{g.l}}; top: {{g.tp}}; width: {{g.w}}; height: {{g.h}}; background-color: #12161B; -webkit-mask-image: {{g.src}}; mask-image: {{g.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat"></span>
@@ -188,6 +196,7 @@
 </sc-for>
 </div>
 </div>
+</sc-if>
 </div>
 <div data-sp="e" style="max-width: 1240px; margin: clamp(48px, 7cqi, 96px) auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 48px; padding-top: 26px; border-top: 1px solid rgba(236,239,243,0.14); opacity: clamp(0, var(--e, 1) * 3, 1)">
 <p style="margin: 0; max-width: 660px; font-size: 18px; line-height: 1.6; color: #B9C1CC; text-wrap: pretty">Team size, format, scoring and eligibility are published with the 2027 rules. The CTF portal, with challenges and the live scoreboard, opens soon.</p>
@@ -212,13 +221,13 @@
 <span style="position: absolute; left: {{g.l}}; top: {{g.tp}}; width: {{g.w}}; height: {{g.h}}; background-color: #15191E; -webkit-mask-image: {{g.src}}; mask-image: {{g.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat"></span>
 </sc-for>
 <sc-for list="{{hkParts}}" as="g">
-<span style="position: absolute; left: {{g.l}}; top: {{g.tp}}; width: {{g.w}}; height: {{g.h}}; background-color: #9CCFEA; opacity: calc(0.2 * (1 - var(--q))); -webkit-mask-image: {{g.src}}; mask-image: {{g.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat"></span>
+<span style="position: absolute; left: {{g.l}}; top: {{g.tp}}; width: {{g.w}}; height: {{g.h}}; background-color: #9CCFEA; opacity: calc(0.13 * (1 - var(--q))); -webkit-mask-image: {{g.src}}; mask-image: {{g.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat"></span>
 </sc-for>
 <sc-for list="{{hkBody}}" as="b">
 <span style="position: absolute; left: {{b.l}}; top: {{b.tp}}; width: {{b.w}}; height: {{b.h}}; background-color: #ECEFF3; -webkit-mask-image: {{b.src}}; mask-image: {{b.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; opacity: var(--q); transform: translateX(calc((1 - var(--q)) * -8cqi))"></span>
 </sc-for>
 <sc-for list="{{hkParts}}" as="g">
-<span style="position: absolute; left: {{g.l}}; top: {{g.tp}}; width: {{g.w}}; height: {{g.h}}; --k: clamp(0, (var(--p, 1) - {{g.k0}}) * 7, 1); --ek: calc(var(--k) * (2 - var(--k))); background-color: #ECEFF3; opacity: calc(0.4 + 0.42 * var(--k) + 0.18 * var(--q)); -webkit-mask-image: {{g.src}}; mask-image: {{g.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; transform: translate(calc((1 - var(--ek)) * {{g.dx}} * 1cqi), calc((1 - var(--ek)) * {{g.dy}} * 1cqi)) rotate(calc((1 - var(--ek)) * {{g.rot}} * 1deg)) scale(calc(1 - (1 - var(--ek)) * 0.62)); will-change: transform, opacity"></span>
+<span style="position: absolute; left: {{g.l}}; top: {{g.tp}}; width: {{g.w}}; height: {{g.h}}; --k: clamp(0, (var(--p, 1) - {{g.k0}}) * 7, 1); --ek: calc(var(--k) * (2 - var(--k))); background-color: #ECEFF3; opacity: calc(0.72 + 0.28 * var(--k)); -webkit-mask-image: {{g.src}}; mask-image: {{g.src}}; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; transform: translate(calc((1 - var(--ek)) * {{g.dx}} * 1cqi), calc((1 - var(--ek)) * {{g.dy}} * 1cqi)) rotate(calc((1 - var(--ek)) * {{g.rot}} * 1deg)) scale(calc(1 - (1 - var(--ek)) * 0.62)); will-change: transform, opacity"></span>
 </sc-for>
 </div>
 <div style="flex: {{hkv.txtFlex}}; width: 100%; min-width: 0; display: flex; flex-direction: column">
@@ -294,8 +303,7 @@
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(36px, 5cqi, 72px)">
 <div data-sp="e" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #9CCFEA; opacity: clamp(0, var(--e, 1) * 4, 1)">Event schedule</span>
-<h2 id="schedule-h" style="margin: 0 0 0 -0.03em; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(50px, 11cqi, 160px); line-height: 0.82; font-weight: 700; letter-spacing: -0.06em; overflow: hidden; padding-bottom: 0.06em">
+<h2 id="schedule-h" style="margin: 0 0 0 -0.03em; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(44px, 6.5cqi, 96px); line-height: 0.86; font-weight: 700; letter-spacing: -0.05em; overflow: hidden; padding-bottom: 0.06em">
 <span style="display: block; transform: translateY(calc(clamp(0, 1 - (var(--e, 1) - 0.05) * 3, 1) * 105%))">Schedule</span>
 </h2>
 </div>
@@ -313,7 +321,6 @@
 <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: {{vn.cols}}; gap: 48px clamp(24px, 6cqi, 104px); align-items: stretch">
 <div data-sp="e" style="min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 20px">
-<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #9CCFEA; opacity: clamp(0, var(--e, 1) * 4, 1)">Venue</span>
 <h2 id="venue-h" aria-label="CBIT, Hyderabad" style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(46px, 7.4cqi, 112px); line-height: 0.92; font-weight: 600; letter-spacing: -0.055em">
 <span aria-hidden="true" style="display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em">
 <span style="display: block; transform: translateY(calc(clamp(0, 1 - (var(--e, 1) - 0.04) * 3.2, 1) * 110%))">CBIT,</span>
@@ -364,7 +371,6 @@
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(44px, 6cqi, 88px)">
 <div data-sp="e" style="display: grid; grid-template-columns: {{pt.head}}; gap: 24px clamp(24px, 4cqi, 64px); align-items: end">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #9CCFEA; opacity: clamp(0, var(--e, 1) * 4, 1)">Sponsors &amp; partners</span>
 <h2 id="partners-h" aria-label="The 2027 partners are being confirmed." style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(38px, 6.2cqi, 92px); line-height: 0.96; font-weight: 600; letter-spacing: -0.05em">
 <span aria-hidden="true" style="display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em">
 <span style="display: block; transform: translateY(calc(clamp(0, 1 - (var(--e, 1) - 0.04) * 3.2, 1) * 110%))">The 2027 partners</span>
@@ -402,8 +408,8 @@
 </div>
 </section>
 <section id="register" aria-labelledby="register-h" style="position: relative; scroll-margin-top: 72px; padding: clamp(104px, 12cqi, 180px) var(--padr) clamp(104px, 12cqi, 180px) var(--padx); background: #0A0B0E; border-top: 1px solid rgba(236,239,243,0.07); overflow: hidden">
-<div data-sp="e" style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: {{rg.gap}}px; text-align: center">
-<div role="img" aria-label="CyberFest emblem" style="position: relative; width: clamp(220px, 38cqi, 560px); aspect-ratio: 1774 / 887">
+<div data-sp="e" style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: {{rg.cols}}; align-items: center; column-gap: clamp(40px, 6cqi, 96px); row-gap: {{rg.gap}}px">
+<div role="img" aria-label="CyberFest emblem, whole again" style="position: relative; order: {{rg.birdOrder}}; width: {{rg.birdW}}; justify-self: center; aspect-ratio: 1774 / 887">
 <img loading="lazy" decoding="async" src="/assets/f-L1.webp" alt="" draggable="false" style="position: absolute; left: 4.96%; top: 0%; width: 15.9%; height: auto; opacity: clamp(0, (var(--e, 1) - 0.26) * 3, 1); transform: translate(calc(clamp(0, 1 - (var(--e, 1) - 0.26) * 2, 1) * -{{rg.f}}px), calc(clamp(0, 1 - (var(--e, 1) - 0.26) * 2, 1) * -43px)) rotate(calc(clamp(0, 1 - (var(--e, 1) - 0.26) * 2, 1) * -18deg))">
 <img loading="lazy" decoding="async" src="/assets/f-L2.webp" alt="" draggable="false" style="position: absolute; left: 19.39%; top: 23.79%; width: 13.75%; height: auto; opacity: clamp(0, (var(--e, 1) - 0.14) * 3, 1); transform: translate(calc(clamp(0, 1 - (var(--e, 1) - 0.14) * 2, 1) * -{{rg.f}}px), calc(clamp(0, 1 - (var(--e, 1) - 0.14) * 2, 1) * -23px)) rotate(calc(clamp(0, 1 - (var(--e, 1) - 0.14) * 2, 1) * -12deg))">
 <img loading="lazy" decoding="async" src="/assets/f-L3.webp" alt="" draggable="false" style="position: absolute; left: 10.94%; top: 33.71%; width: 15.67%; height: auto; opacity: clamp(0, (var(--e, 1) - 0.22) * 3, 1); transform: translate(calc(clamp(0, 1 - (var(--e, 1) - 0.22) * 2, 1) * -{{rg.f}}px), calc(clamp(0, 1 - (var(--e, 1) - 0.22) * 2, 1) * -11px)) rotate(calc(clamp(0, 1 - (var(--e, 1) - 0.22) * 2, 1) * -22deg))">
@@ -419,8 +425,8 @@
 <img loading="lazy" decoding="async" src="/assets/f-CT.webp" alt="" draggable="false" style="position: absolute; left: 40.08%; top: 7.78%; width: 19%; height: auto; opacity: clamp(0, var(--e, 1) * 3, 1); transform: translate(0px, calc(clamp(0, 1 - var(--e, 1) * 2, 1) * -90px))">
 <img loading="lazy" decoding="async" src="/assets/f-CB.webp" alt="" draggable="false" style="position: absolute; left: 40.64%; top: 67.08%; width: 20.86%; height: auto; opacity: clamp(0, (var(--e, 1) - 0.03) * 3, 1); transform: translate(calc(clamp(0, 1 - (var(--e, 1) - 0.03) * 2, 1) * 6px), calc(clamp(0, 1 - (var(--e, 1) - 0.03) * 2, 1) * 100px))">
 </div>
-<span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #9CCFEA; opacity: clamp(0, (var(--e, 1) - 0.4) * 3, 1)">Participate in CyberFest 2027</span>
-<h2 id="register-h" aria-label="Registrations open soon." style="margin: 0; max-width: 100%; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(34px, 9.4cqi, 140px); line-height: 0.92; font-weight: 700; letter-spacing: -0.06em">
+<div style="order: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: {{rg.gap}}px">
+<h2 id="register-h" aria-label="Registrations open soon." style="margin: 0; max-width: 100%; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: clamp(40px, 5cqi, 80px); line-height: 0.92; font-weight: 700; letter-spacing: -0.05em">
 <span aria-hidden="true" style="display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em">
 <span style="display: block; transform: translateY(calc(clamp(0, 1 - (var(--e, 1) - 0.42) * 3.4, 1) * 110%))">Registrations</span>
 </span>
@@ -429,16 +435,17 @@
 </span>
 </h2>
 <p style="margin: 0; max-width: 620px; font-size: {{ab.body}}px; line-height: 1.6; color: #B9C1CC; text-wrap: pretty; opacity: clamp(0, (var(--e, 1) - 0.55) * 3, 1)">Dates, eligibility and how to register for CyberFest 2027 will be announced by the Digital Defence Club. Register your interest now and follow DDC to hear when entries open.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; opacity: clamp(0, (var(--e, 1) - 0.6) * 3, 1)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; opacity: clamp(0, (var(--e, 1) - 0.6) * 3, 1)">
 <a href="mailto:ddc@cbit.ac.in?subject=CyberFest%202027%20%E2%80%94%20registration%20interest" onMouseEnter="{{ctaOn}}" onMouseLeave="{{ctaOff}}" style="display: inline-flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 28px; border-radius: 999px; background: {{cta.bg}}; color: #060709; font-size: 17px; font-weight: 600; text-decoration: none; transition: background-color .3s ease">Register interest<svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true" style="transform: translateX({{cta.x}}px); transition: transform .3s ease">
 <path d="M0 5h16.5M12.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.4">
 </path>
 </svg>
 </a>
-<a href="https://www.instagram.com/ddc_cbit/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 999px; border: 1px solid rgba(236,239,243,0.3); color: #ECEFF3; font-size: 17px; font-weight: 500; text-decoration: none">Follow DDC on Instagram<span aria-hidden="true">↗</span>
+<a href="https://www.instagram.com/ddc_cbit/" target="_blank" rel="noopener" class="cf-link" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #ECEFF3; font-size: 17px; font-weight: 500; text-decoration: none; border-bottom: 1px solid #9CCFEA">Follow DDC on Instagram<span aria-hidden="true">↗</span>
 </a>
 </div>
 <p style="margin: 0; font-size: 16px; color: #A3ACB8; opacity: clamp(0, (var(--e, 1) - 0.6) * 3, 1)">Or write to <a href="mailto:ddc@cbit.ac.in" style="color: #ECEFF3; text-decoration: underline; text-decoration-color: #9CCFEA; text-underline-offset: 4px">ddc@cbit.ac.in</a></p>
+</div>
 </div>
 </section>
 <footer id="contact" style="position: relative; scroll-margin-top: 72px; padding: clamp(64px, 8cqi, 112px) var(--padr) {{footPad}}px var(--padx); border-top: 1px solid rgba(236,239,243,0.08)">

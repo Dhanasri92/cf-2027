@@ -154,12 +154,12 @@
 </nav>
 </sc-if>
 <sc-if value="{{showDock}}" hint-placeholder-val="{{ false }}">
-<div style="position: {{fx}}; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 7; display: flex; align-items: center; gap: 8px; max-width: 520px; margin: 0 auto; min-height: 52px; box-sizing: border-box; padding: 4px 4px 4px 18px; border-radius: 999px; background: rgba(10,11,14,0.94); border: 1px solid rgba(236,239,243,0.12); overflow: hidden; transform: translateY({{dockY}}); transition: transform .4s cubic-bezier(.2,.75,.15,1)">
-<button type="button" onClick="{{next}}" aria-label="{{dock.aria}}" style="flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0; border: 0; background: none; color: #ECEFF3; text-align: left; cursor: pointer; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif">
+<div ref="{{setDock}}" data-dock="1" style="position: {{fx}}; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 7; display: flex; align-items: center; gap: 8px; max-width: 520px; margin: 0 auto; min-height: 52px; box-sizing: border-box; padding: 4px 4px 4px 18px; border-radius: 999px; background: rgba(10,11,14,0.94); border: 1px solid rgba(236,239,243,0.12); overflow: hidden; transform: translateY({{dockY}}); transition: transform .4s cubic-bezier(.2,.75,.15,1)">
+<p style="flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; margin: 0; color: #ECEFF3; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif">
 <span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; color: {{accent}}; white-space: nowrap">{{dock.n}}</span>
 <span style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{dock.label}}</span>
-<span aria-hidden="true" style="margin-left: auto; padding-right: 4px; color: #8B95A3">↓</span>
-</button>
+</p>
+<button type="button" onClick="{{next}}" aria-label="{{dock.aria}}" style="flex: 0 0 auto; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(236,239,243,0.18); border-radius: 50%; background: none; color: #ECEFF3; font-size: 16px; cursor: pointer">↓</button>
 <button type="button" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-haspopup="dialog" style="flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: #ECEFF3; color: #060709; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Sections</button>
 <span aria-hidden="true" style="position: absolute; left: 18px; right: 18px; bottom: 0; height: 2px; background: rgba(236,239,243,0.08)">
 <span style="display: block; height: 2px; width: 100%; background: {{accent}}; transform-origin: left; transform: scaleX(var(--pp))">

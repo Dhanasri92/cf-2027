@@ -182,7 +182,8 @@ class t extends window.DCLogic {
           label: e[0],
           pick: this.catPick[a],
           enter: this.catEnter[a],
-          pressed: sel ? "true" : "false",
+          current: sel ? "true" : "false",
+          sr: got ? ", explored" : "",
           color: on ? "#9CCFEA" : "#ECEFF3",
           numColor: on ? "#9CCFEA" : got ? "#ECEFF3" : "#8B95A3",
           rule: on ? "#9CCFEA" : "rgba(236,239,243,0.12)",
@@ -224,7 +225,7 @@ class t extends window.DCLogic {
       }),
       cleared = 6 === seenN,
       bodyL = ["CT", "CB"].map((id) =>
-        Object.assign(box(id, 88, CW), { bg: cleared ? "#ECEFF3" : HATCH }),
+        Object.assign(box(id, 88, CW), { bg: cleared ? "#9CCFEA" : HATCH }),
       ),
       ghostR = ["R1", "R2", "R3", "R4", "R5", "R6"].map((id) => box(id, 88, CW)),
       miniL = wingL.map((f, a) => Object.assign(box("L" + (a + 1), 88, 1003), { bg: f.bg })),
@@ -355,15 +356,16 @@ class t extends window.DCLogic {
       hkParts: hkParts,
       hkBody: hkBody,
       ctf: {
+        wide: n || o,
+        narrow: !(n || o),
         grid: n || o ? "minmax(0, 0.8fr) minmax(0, 1.2fr)" : "minmax(0, 1fr)",
-        areas: n || o ? "'word state' 'list art'" : "'word' 'state' 'art' 'list'",
+        areas: n || o ? "'word state' 'list art'" : "'word' 'state' 'list'",
         listCols: n || o || i ? "minmax(0, 1fr)" : "repeat(2, minmax(0, 1fr))",
         artW: n || o ? "calc(100% + var(--padr) - " + r + "px)" : "calc(100% + var(--padr) + var(--padx))",
         artL: n || o ? "0" : "calc(-1 * var(--padx))",
         rowPad: i ? 13 : 16,
         nameSize: i ? 17 : s ? 18 : 20,
         count: seenN,
-        mini: !(n || o),
         has: !!cdet,
         none: !cdet,
         cur: cdet ? cdet[0] : "",
@@ -413,8 +415,8 @@ class t extends window.DCLogic {
           i || s
             ? "minmax(0, 1fr)"
             : o
-              ? "40px minmax(0, 1fr) minmax(0, 1.4fr) auto"
-              : "minmax(120px, 1fr) minmax(0, 1.6fr) minmax(0, 1.6fr) auto",
+              ? "32px minmax(0, 1fr) minmax(0, 1.4fr)"
+              : "40px minmax(0, 1.4fr) minmax(0, 1.6fr)",
         keyDisp: i || s ? "none" : "block",
         pillAlign: i || s ? "start" : "end",
         prof: i
@@ -438,7 +440,14 @@ class t extends window.DCLogic {
         head: n || o ? "minmax(0, 3fr) minmax(0, 2fr)" : "minmax(0, 1fr)",
         tier: i || s ? "minmax(0, 1fr)" : "200px minmax(0, 1fr)",
       },
-      rg: { gap: i ? 26 : 34, f: i ? 50 : s ? 70 : 108, f2: i ? 40 : s ? 55 : 76 },
+      rg: {
+        gap: i ? 24 : 30,
+        f: i ? 50 : s ? 70 : 108,
+        f2: i ? 40 : s ? 55 : 76,
+        cols: n || o ? "minmax(0, 1fr) minmax(0, 1fr)" : "minmax(0, 1fr)",
+        birdOrder: n || o ? 2 : 0,
+        birdW: n || o ? "min(100%, 560px)" : "min(100%, 360px)",
+      },
       ft: {
         cols: n
           ? "minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr)"

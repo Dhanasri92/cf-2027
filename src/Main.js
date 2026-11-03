@@ -69,6 +69,9 @@ class t extends window.DCLogic {
       (this.setRail = (t) => {
         this.railEl = t;
       }),
+      (this.setDock = (t) => {
+        (this.dockEl = t), t && null != this.ppV && t.style.setProperty("--pp", this.ppV.toFixed(3));
+      }),
       (this.setMenuClose = (t) => {
         (this.menuClose = t), t && t.focus && t.focus();
       }),
@@ -239,7 +242,7 @@ class t extends window.DCLogic {
     return "light" === t || ("full" !== t && !(!this.low && !this.lowHint));
   }
   range() {
-    return this.reduce || this.isStill() ? 0 : this.state.H * (this.state.W < 760 ? 2.4 : 4.2);
+    return this.reduce || this.isStill() ? 0 : this.state.H * (this.state.W < 760 ? 1.8 : 4.2);
   }
   scrollTo(t) {
     if ((this.setState({ menu: !1 }), this.isStill())) return;
@@ -271,7 +274,9 @@ class t extends window.DCLogic {
     const i = a.getBoundingClientRect();
     this.scrollTo(
       (i.top - this.viewTop()) / this.viewScale() + this.getST() - ("register" === t ? 0 : 56),
-    );
+    ),
+      a.hasAttribute("tabindex") || a.setAttribute("tabindex", "-1"),
+      a.focus && a.focus({ preventScroll: !0 });
   }
   cacheSecs() {
     const t = this.scroller;
@@ -322,7 +327,7 @@ class t extends window.DCLogic {
     });
     const d = r || c < 0 ? this.target : (c + 1) / this.SR.length;
     Math.abs(d - (this.ppV || 0)) > 0.002 &&
-      ((this.ppV = d), this.root.style.setProperty("--pp", d.toFixed(3))),
+      ((this.ppV = d), this.dockEl && this.dockEl.style.setProperty("--pp", d.toFixed(3))),
       Object.keys(o).length && this.setState(o);
   }
   setupPieces() {
@@ -1123,7 +1128,7 @@ class t extends window.DCLogic {
       this.root &&
         !this.isStill() &&
         (this.root.style.setProperty("--m", this.m.toFixed(3)),
-        null != this.ppV && this.root.style.setProperty("--pp", this.ppV.toFixed(3))),
+        null != this.ppV && this.dockEl && this.dockEl.style.setProperty("--pp", this.ppV.toFixed(3))),
       t && t.scene !== this.props.scene)
     ) {
       const t = (Math.max(1, Math.min(5, Math.round(Number(this.props.scene) || 1))) - 1) / 4;
@@ -1387,6 +1392,7 @@ class t extends window.DCLogic {
       setAirCanvas: this.setAirCanvas,
       setRail: this.setRail,
       setMenuClose: this.setMenuClose,
+      setDock: this.setDock,
       pr: this.pr,
       rootH: this.isPage()
         ? "auto"
@@ -1442,8 +1448,8 @@ class t extends window.DCLogic {
         n: w ? "0" + (b + 1) + " / 09" : "0" + (m + 1) + " / 05",
         label: w ? this.SR[b][1] : x[m],
         aria: w
-          ? this.SR[b][1] + ". Go to next section: " + (this.SR[b + 1] || this.SR[b])[1]
-          : x[m] + ". Go to next scene: " + (x[m + 1] || x[m]),
+          ? "Next section: " + (this.SR[b + 1] || this.SR[b])[1]
+          : "Next scene: " + (x[m + 1] || x[m]),
       },
       dockY: t.dockHide ? "calc(100% + 40px)" : "0px",
       head: {
