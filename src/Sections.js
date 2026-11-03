@@ -1,7 +1,7 @@
 class t extends window.DCLogic {
   constructor(...t) {
     super(...t),
-      (this.state = { sh: "", bp: "l", hc: 0, cat: 0, cta: !1 }),
+      (this.state = { sh: "", bp: "l", hc: 0, cat: -1, seen: 0, cta: !1 }),
       (this.setRoot = (t) => {
         this.root = t;
       }),
@@ -23,7 +23,9 @@ class t extends window.DCLogic {
         this.hoverCapable && this.setState({ sh: t });
       })),
       (this.sessOff = () => this.setState({ sh: "" })),
-      (this.catPick = [0, 1, 2, 3, 4, 5].map((t) => () => this.setState({ cat: t, hc: 0 }))),
+      (this.catPick = [0, 1, 2, 3, 4, 5].map(
+        (t) => () => this.setState((e) => ({ cat: t, hc: 0, seen: e.seen | (1 << t) })),
+      )),
       (this.catEnter = [1, 2, 3, 4, 5, 6].map((t) => () => {
         this.hoverCapable && this.setState({ hc: t });
       })),
@@ -41,6 +43,11 @@ class t extends window.DCLogic {
   }
   c01(t) {
     return t < 0 ? 0 : t > 1 ? 1 : t;
+  }
+  shouldComponentUpdate(t, e) {
+    if (e !== this.state) for (const a in e) if (e[a] !== this.state[a]) return !0;
+    for (const a in t) if (t[a] !== this.props[a]) return !0;
+    return !1;
   }
   componentDidMount() {
     if (
@@ -123,8 +130,9 @@ class t extends window.DCLogic {
       e = t.vh;
     (!this.dirty && this.offs && this.offs.length === this.blocks.length) || this.recache(t);
     const a = (this.root.getBoundingClientRect().top - t.vt) / t.scale;
-    this.vhSet !== e &&
+    (!this.vhSet || Math.abs(this.vhSet - e) > 160 || this.vwSet !== window.innerWidth) &&
       ((this.vhSet = e),
+      (this.vwSet = window.innerWidth),
       this.root.style.setProperty("--vh", e + "px"),
       this.root.style.setProperty("--pinf", "2.4"),
       (this.dirty = !0));
@@ -139,7 +147,7 @@ class t extends window.DCLogic {
         i.__p !== t && ((i.__p = t), i.style.setProperty("--p", t));
         continue;
       }
-      const l = this.c01((0.92 * e - o) / (0.45 * e)).toFixed(3);
+      const l = this.c01((0.98 * e - o) / (0.3 * e)).toFixed(3);
       if ((i.__e !== l && ((i.__e = l), i.style.setProperty("--e", l)), "t" === r)) {
         const t = this.c01((0.55 * e - o) / Math.max(1, n)).toFixed(3);
         i.__t !== t && ((i.__t = t), i.style.setProperty("--t", t));
@@ -164,9 +172,11 @@ class t extends window.DCLogic {
         ["OSINT", "Trace people, places and events using nothing but information that is already public."],
       ],
       cur = t.hc ? t.hc - 1 : t.cat,
+      seenN = [0, 1, 2, 3, 4, 5].filter((a) => t.seen & (1 << a)).length,
       p = cq.map((e, a) => {
         const on = cur === a,
-          sel = t.cat === a;
+          sel = t.cat === a,
+          got = !!(t.seen & (1 << a));
         return {
           n: "0" + (a + 1),
           label: e[0],
@@ -174,9 +184,9 @@ class t extends window.DCLogic {
           enter: this.catEnter[a],
           pressed: sel ? "true" : "false",
           color: on ? "#9CCFEA" : "#ECEFF3",
-          numColor: on ? "#9CCFEA" : "#8B95A3",
+          numColor: on ? "#9CCFEA" : got ? "#ECEFF3" : "#8B95A3",
           rule: on ? "#9CCFEA" : "rgba(236,239,243,0.12)",
-          mark: on ? 1 : 0,
+          mark: got && !on ? 1 : 0,
         };
       }),
       F = {
@@ -196,42 +206,57 @@ class t extends window.DCLogic {
           h: ((f[3] / 887) * 100).toFixed(2) + "%",
         };
       },
+      HATCH = "repeating-linear-gradient(135deg, #4A5463 0 1.5px, rgba(74,84,99,0) 1.5px 7px)",
       CEN = { L1: [261, 175], L2: [459, 351], L3: [358, 390], L4: [671, 466], L5: [497, 532], L6: [690, 631] },
+      CW = 1312,
       wingL = ["L1", "L2", "L3", "L4", "L5", "L6"].map((id, a) => {
-        const g = box(id, 88, 1003),
-          on = cur === a;
+        const g = box(id, 88, CW),
+          on = cur === a,
+          got = !!(t.seen & (1 << a));
         return Object.assign(g, {
           n: "0" + (a + 1),
-          fill: on ? "#9CCFEA" : "#20262E",
+          bg: on ? "#9CCFEA" : got ? "#ECEFF3" : HATCH,
           d: (0.1 + 0.07 * a).toFixed(2),
-          cx: (((CEN[id][0] - 88) / 1003) * 100).toFixed(2) + "%",
+          cx: (((CEN[id][0] - 88) / CW) * 100).toFixed(2) + "%",
           cy: ((CEN[id][1] / 887) * 100).toFixed(2) + "%",
-          tag: on ? 1 : 0,
+          tag: on || got ? 1 : 0,
         });
       }),
-      bodyL = ["CT", "CB"].map((id) => box(id, 88, 1003)),
-      HK = [
-        ["R6", 0, -10.5, 9.2, 8],
-        ["R5", 1, -6.3, 22.3, -14],
-        ["R4", 2, -25.1, 41.4, 12],
-        ["R3", 3, -6.4, 41.1, -18],
-        ["R2", 4, -17.5, 53.1, 16],
-        ["R1", 5, 2.5, 61.7, -10],
-      ],
-      hkParts = HK.map((e) =>
-        Object.assign(box(e[0], 711, 1007), {
-          k0: (0.3 + 0.06 * e[1]).toFixed(2),
-          dx: e[2],
-          dy: e[3],
-          rot: e[4],
-        }),
+      cleared = 6 === seenN,
+      bodyL = ["CT", "CB"].map((id) =>
+        Object.assign(box(id, 88, CW), { bg: cleared ? "#ECEFF3" : HATCH }),
       ),
-      hkBody = ["CT", "CB"].map((id) => box(id, 711, 1007)),
+      ghostR = ["R1", "R2", "R3", "R4", "R5", "R6"].map((id) => box(id, 88, CW)),
+      miniL = wingL.map((f, a) => Object.assign(box("L" + (a + 1), 88, 1003), { bg: f.bg })),
+      miniB = bodyL.map((b, a) => Object.assign(box(a ? "CB" : "CT", 88, 1003), { bg: b.bg })),
+      HX = 380,
+      HW = 1338,
+      HK = [
+        ["R4", 2, 800, 12],
+        ["R6", 0, 970, -14],
+        ["R2", 4, 1140, 16],
+        ["R5", 1, 1310, -10],
+        ["R3", 3, 1480, 18],
+        ["R1", 5, 1650, -12],
+      ],
+      hkParts = HK.map((e) => {
+        const f = F[e[0]],
+          cx = f[0] + f[2] / 2,
+          cy = f[1] + f[3] / 2;
+        return Object.assign(box(e[0], HX, HW), {
+          k0: (0.3 + 0.06 * e[1]).toFixed(2),
+          dx: (((e[2] - cx) / HW) * 100).toFixed(2),
+          dy: (((800 - cy) / HW) * 100).toFixed(2),
+          rot: e[3],
+        });
+      }),
+      hkBody = ["CT", "CB"].map((id) => box(id, HX, HW)),
+      ghostL = ["L1", "L2", "L3", "L4", "L5", "L6"].map((id) => box(id, HX, HW)),
       stepOp = (lo, hi) =>
         this.reduce || !this.anim()
           ? "1"
-          : "calc(0.3 + 0.7 * clamp(0, min((var(--p, 1) - " + lo + ") * 8, (" + hi + " - var(--p, 1)) * 8), 1))",
-      cdet = cq[cur],
+          : "calc(0.7 + 0.3 * clamp(0, min((var(--p, 1) - " + lo + ") * 8, (" + hi + " - var(--p, 1)) * 8), 1))",
+      cdet = cur < 0 ? null : cq[cur],
       c = [
         [
           "A",
@@ -290,7 +315,7 @@ class t extends window.DCLogic {
         v: t[1],
         status: t[2] ? "confirmed" : "to be announced",
         color: t[2] ? "#ECEFF3" : "#8B95A3",
-        dot: t[2] ? "rgba(156,207,234, clamp(0, (var(--e, 1) - 0.7) * 4, 1))" : "#0A0B0E",
+        dot: t[2] ? "#9CCFEA" : "#0A0B0E",
         border: e === a.length - 1 ? "0" : "1px solid rgba(236,239,243,0.08)",
       })),
       y = n ? 28 : o ? 26 : s ? 22 : 21,
@@ -322,30 +347,37 @@ class t extends window.DCLogic {
       catOff: this.catOff,
       wingL: wingL,
       bodyL: bodyL,
+      ghostR: ghostR,
+      miniL: miniL,
+      miniB: miniB,
+      ghostL: ghostL,
       hkParts: hkParts,
       hkBody: hkBody,
       ctf: {
-        wide: n || o,
-        narrow: !(n || o),
-        grid: n || o ? "minmax(0, 0.86fr) minmax(0, 1.14fr)" : "minmax(0, 1fr)",
-        areas: n || o ? "'head side' 'list side'" : "'head' 'side' 'list'",
-        stick: n || o ? "sticky" : "relative",
+        grid: n || o ? "minmax(0, 0.8fr) minmax(0, 1.2fr)" : "minmax(0, 1fr)",
+        areas: n || o ? "'word state' 'list art'" : "'word' 'state' 'art' 'list'",
         listCols: n || o || i ? "minmax(0, 1fr)" : "repeat(2, minmax(0, 1fr))",
-        bleed: n || o ? "calc(-1 * var(--padr))" : "calc(-1 * var(--padr))",
-        artW: n ? "calc(100% + var(--padr))" : o ? "calc(100% + var(--padr))" : "calc(100% + var(--padr) + var(--padx))",
+        artW: n || o ? "calc(100% + var(--padr) - " + r + "px)" : "calc(100% + var(--padr) + var(--padx))",
         artL: n || o ? "0" : "calc(-1 * var(--padx))",
-        rowPad: i ? 14 : 18,
+        rowPad: i ? 13 : 16,
         nameSize: i ? 17 : s ? 18 : 20,
-        cur: cdet[0],
-        curN: "0" + (cur + 1),
-        curText: cdet[1],
+        count: seenN,
+        mini: !(n || o),
+        has: !!cdet,
+        none: !cdet,
+        cur: cdet ? cdet[0] : "",
+        curText: cdet ? cdet[1] : "",
+        cleared: cleared,
+        prompt: "Open a category to see what it asks of you. Each one you open fills its feather.",
       },
       hkv: {
         s1: stepOp(-1, 0.32),
         s2: stepOp(0.28, 0.74),
         s3: stepOp(0.7, 2),
         dir: n || o ? "row" : "column",
-        artW: n || o ? "min(100%, 620px)" : "min(100%, calc(var(--vh, 700px) * 0.4 * 1.135))",
+        align: n || o ? "flex-start" : "center",
+        padT: n || o ? "clamp(96px, 14vh, 150px)" : (i || s ? 76 : 96) + "px",
+        artW: n || o ? "min(100%, 720px)" : "min(100%, calc(var(--vh, 700px) * 0.36 * 1.508))",
         artFlex: n || o ? "1.25 1 0" : "0 0 auto",
         txtFlex: n || o ? "1 1 0" : "0 0 auto",
         stepSize: i ? "28px" : s ? "32px" : "clamp(32px, 3.6cqi, 52px)",

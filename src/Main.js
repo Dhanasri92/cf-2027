@@ -142,9 +142,25 @@ class t extends window.DCLogic {
         goCtf: this.go.ctf,
         goHack: this.go.hackathon,
         next: () => this.next(),
-        toggleMenu: () => this.setState({ menu: !this.state.menu }),
+        toggleMenu: (t) => {
+          const e = !this.state.menu;
+          e && t && t.currentTarget && (this.menuOpener = t.currentTarget),
+            this.setState({ menu: e }, () => {
+              e || !this.menuOpener || !this.menuOpener.focus || this.menuOpener.focus();
+            });
+        },
         menuKey: (t) => {
-          "Escape" === t.key && this.setState({ menu: !1 });
+          if ("Escape" === t.key) return void this.h.toggleMenu();
+          if ("Tab" !== t.key) return;
+          const e = Array.prototype.slice
+            .call(t.currentTarget.querySelectorAll("a[href], button"))
+            .filter((t) => !t.disabled);
+          if (!e.length) return;
+          const a = e[0],
+            i = e[e.length - 1];
+          t.shiftKey && document.activeElement === a
+            ? (t.preventDefault(), i.focus())
+            : t.shiftKey || document.activeElement !== i || (t.preventDefault(), a.focus());
         },
         nhRegister: () => this.setState({ nh: "register" }),
         nhOff: () => this.setState({ nh: "" }),
@@ -223,7 +239,7 @@ class t extends window.DCLogic {
     return "light" === t || ("full" !== t && !(!this.low && !this.lowHint));
   }
   range() {
-    return this.reduce || this.isStill() ? 0 : this.state.H * (this.state.W < 760 ? 3.2 : 4.2);
+    return this.reduce || this.isStill() ? 0 : this.state.H * (this.state.W < 760 ? 2.4 : 4.2);
   }
   scrollTo(t) {
     if ((this.setState({ menu: !1 }), this.isStill())) return;
@@ -586,7 +602,7 @@ class t extends window.DCLogic {
       e.CT &&
         (i.style.setProperty("--ax", e.CT.x.toFixed(0) + "px"),
         i.style.setProperty("--ay", e.CT.y.toFixed(0) + "px"))),
-      this.root && this.root.style.setProperty("--cy", (((30 * t.t) % 74) - 18).toFixed(1));
+      this.railEl && this.railEl.style.setProperty("--cy", (((30 * t.t) % 74) - 18).toFixed(1));
   }
   rng() {
     return (
@@ -1002,6 +1018,13 @@ class t extends window.DCLogic {
       this.setState({ low: !0 }));
   }
   tick(t) {
+    if (
+      !1 === this.heroVis &&
+      this.ex >= 1 &&
+      this.exDrawn >= 1 &&
+      Math.abs(this.target - this.p) < 3e-4
+    )
+      return void (this.raf = 0);
     this.raf = requestAnimationFrame(this.tick);
     const e = Math.min(0.05, Math.max(0.001, (t - (this.last || t)) / 1e3));
     this.last = t;
@@ -1070,7 +1093,29 @@ class t extends window.DCLogic {
         (this.onVis = () => {
           (this.last = 0), (this.airLast = 0);
         }),
-        document.addEventListener("visibilitychange", this.onVis));
+        document.addEventListener("visibilitychange", this.onVis),
+        this.watchHero());
+  }
+  watchHero() {
+    // Pause the intro's frame loop and dust once the intro has scrolled out of view.
+    const t = this.root && this.root.querySelector("#top");
+    t &&
+      window.IntersectionObserver &&
+      ((this.io = new IntersectionObserver(
+        (t) => {
+          const e = t[t.length - 1].isIntersecting;
+          e !== this.heroVis &&
+            ((this.heroVis = e),
+            e
+              ? (this.raf ||
+                  this.reduce ||
+                  ((this.last = 0), (this.raf = requestAnimationFrame(this.tick))),
+                this.startAir())
+              : this.stopAir());
+        },
+        { rootMargin: "120px 0px" },
+      )),
+      this.io.observe(t));
   }
   componentDidUpdate(t, e) {
     if (
@@ -1122,7 +1167,8 @@ class t extends window.DCLogic {
       this.onWinResize &&
         (window.removeEventListener("resize", this.onWinResize),
         window.removeEventListener("scroll", this.h.onScroll)),
-      this.onVis && document.removeEventListener("visibilitychange", this.onVis);
+      this.onVis && document.removeEventListener("visibilitychange", this.onVis),
+      this.io && this.io.disconnect();
   }
   layout(t, e) {
     const a = this.tier(t),
@@ -1364,7 +1410,7 @@ class t extends window.DCLogic {
       mI: i ? "0" : this.m.toFixed(3),
       ppI: (this.ppV || 0).toFixed(3),
       showSections: !i,
-      gutter: o ? 120 : 0,
+      gutter: 0,
       dockFlag: o ? "false" : "true",
       lowStr: this.isLow() ? "true" : "false",
       airDisplay: i || this.reduce || !this.dustOn() ? "none" : "block",
@@ -1374,15 +1420,18 @@ class t extends window.DCLogic {
       showDock: !o,
       menuOpen: !!t.menu && !o,
       railIntroVis: g || this.m < 0.95 ? "visible" : "hidden",
-      railSecVis: !g || this.m > 0.05 ? "visible" : "hidden",
+      railSecVis: "hidden",
+      railSecDisp: "none",
       railLabel: w ? this.SR[b][1] : "",
       P: c,
       L: d,
       letters: h,
       s4pe: t.s4pe ? "auto" : "none",
       s4tab: t.s4pe ? 0 : -1,
+      s4hid: t.s4pe ? "false" : "true",
       s5pe: t.s5pe ? "auto" : "none",
       s5tab: t.s5pe ? 0 : -1,
+      s5hid: t.s5pe ? "false" : "true",
       ctf: z("ctf" === f),
       hack: z("hack" === f),
       rail: y,
@@ -1392,7 +1441,9 @@ class t extends window.DCLogic {
       dock: {
         n: w ? "0" + (b + 1) + " / 09" : "0" + (m + 1) + " / 05",
         label: w ? this.SR[b][1] : x[m],
-        aria: w ? "Next section" : "Next scene",
+        aria: w
+          ? this.SR[b][1] + ". Go to next section: " + (this.SR[b + 1] || this.SR[b])[1]
+          : x[m] + ". Go to next scene: " + (x[m + 1] || x[m]),
       },
       dockY: t.dockHide ? "calc(100% + 40px)" : "0px",
       head: {
