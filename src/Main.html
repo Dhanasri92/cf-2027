@@ -23,7 +23,7 @@
 <img ref="{{pr.CB}}" src="/assets/f-CB.webp" alt="" draggable="false" fetchpriority="high" style="position: absolute; left: 0; top: 0; width: {{P.CB.w}}px; height: {{P.CB.h}}px; transform: {{P.CB.tf}}; opacity: {{P.CB.o}}; will-change: transform, opacity">
 </div>
 <div style="position: absolute; left: {{L.pad}}px; top: {{L.metaTop}}px; z-index: 3; max-width: {{L.metaMax}}px; display: flex; flex-direction: column; gap: 10px; opacity: calc(1 - clamp(0, var(--p) * 14.286, 1)); transform: translateY(calc(clamp(0, var(--p) * 14.286, 1) * -24px))">
-<span style="font-size: {{L.meta1}}px; line-height: 1.35; font-weight: 500; color: #ECEFF3">National-level cybersecurity festival</span>
+<span style="font-size: {{L.meta1}}px; line-height: 1.35; font-weight: 500; color: #ECEFF3">National-level cybersecurity conclave</span>
 <span style="font-size: {{L.meta2}}px; line-height: 1.5; color: #A3ACB8; text-wrap: pretty">Hosted at CBIT, Hyderabad. Powered by the Digital Defence Club.</span>
 </div>
 <h1 aria-label="CyberFest 2027" style="position: absolute; left: {{L.wmLeft}}px; bottom: {{L.wmBottom}}px; z-index: 3; margin: 0; display: flex; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.wm}}px; line-height: 0.82; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap">
@@ -37,7 +37,7 @@
 </div>
 <div style="position: absolute; left: {{L.pad}}px; bottom: {{L.s2Bottom}}px; z-index: 3; max-width: {{L.s2Max}}px; display: flex; flex-direction: column; gap: 16px; opacity: clamp(0, min((var(--p) - 0.16) * 16.667, (0.36 - var(--p)) * 20), 1); transform: translateY(calc(clamp(0, 1 - (var(--p) - 0.16) * 16.667, 1) * 28px - clamp(0, (var(--p) - 0.31) * 20, 1) * 28px))">
 <span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: {{accent}}">02 / Awakening</span>
-<p style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.s2}}px; line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; text-wrap: pretty">A festival for the people who take systems apart to make them stronger.</p>
+<p style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.s2}}px; line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; text-wrap: pretty">A conclave for the people who take systems apart to make them stronger.</p>
 </div>
 <div style="position: absolute; left: {{L.s3Left}}px; bottom: {{L.s3Bottom}}px; z-index: 3; max-width: {{L.s3Max}}px; display: flex; flex-direction: column; gap: 16px; opacity: clamp(0, min((var(--p) - 0.41) * 16.667, (0.61 - var(--p)) * 20), 1); transform: translateY(calc(clamp(0, 1 - (var(--p) - 0.41) * 16.667, 1) * 28px - clamp(0, (var(--p) - 0.56) * 20, 1) * 28px))">
 <span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: {{accent}}">03 / Flight</span>
@@ -82,10 +82,10 @@
 </div>
 <div style="position: absolute; left: 0; right: 0; top: {{L.s5Top}}; bottom: {{L.s5Bottom}}; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: {{L.s5Gap}}px; padding: 0 {{L.pad}}px; text-align: center; pointer-events: {{s5pe}}; opacity: calc(clamp(0, (var(--p) - 0.9) * 16.667, 1) * (1 - clamp(0, var(--ex) * 1.6, 1))); transform: translateY(calc(clamp(0, 1 - (var(--p) - 0.9) * 16.667, 1) * 28px))">
 <span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: {{accent}}">05 / Reunion</span>
-<h2 style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.s5h}}px; line-height: 0.98; font-weight: 600; letter-spacing: -0.04em; text-wrap: balance">Two arenas. One festival.</h2>
+<h2 style="margin: 0; font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: {{L.s5h}}px; line-height: 0.98; font-weight: 600; letter-spacing: -0.04em; text-wrap: balance">Two arenas. One conclave.</h2>
 <p style="margin: 0; font-size: {{L.s5p}}px; line-height: 1.5; color: #A3ACB8; text-wrap: balance">CyberFest 2027 at CBIT, Hyderabad. Dates to be announced.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin-top: 6px">
-<a href="#about" onClick="{{goAbout}}" onMouseEnter="{{ctaOn}}" onMouseLeave="{{ctaOff}}" tabIndex="{{s5tab}}" style="display: inline-flex; align-items: center; gap: {{cta.gap}}px; min-height: 50px; padding: 0 26px; border-radius: 999px; background: {{cta.bg}}; color: #060709; font-size: 16px; font-weight: 600; text-decoration: none; transition: gap .3s ease, background .3s ease">Explore the festival<svg width="10" height="14" viewBox="0 0 10 14" fill="none" aria-hidden="true">
+<a href="#about" onClick="{{goAbout}}" onMouseEnter="{{ctaOn}}" onMouseLeave="{{ctaOff}}" tabIndex="{{s5tab}}" style="display: inline-flex; align-items: center; gap: {{cta.gap}}px; min-height: 50px; padding: 0 26px; border-radius: 999px; background: {{cta.bg}}; color: #060709; font-size: 16px; font-weight: 600; text-decoration: none; transition: gap .3s ease, background .3s ease">Explore the conclave<svg width="10" height="14" viewBox="0 0 10 14" fill="none" aria-hidden="true">
 <path d="M5 0v12.5M1 8.5l4 4 4-4" stroke="currentColor" stroke-width="1.4">
 </path>
 </svg>
