@@ -48,5 +48,25 @@ fast Windows PC — NOT a real Android phone).
 - Rejected: drop "Think. Break. Solve." (club's own slogan, in og metadata); radio pattern for categories (buttons
   are open-and-mark actions, aria-pressed kept).
 
-## Next
-- Round 2 reviews pending; then final verification (widths 360/390/768/1440, reduced motion, keyboard, CSP, perf A/B).
+- Round 3 (4de3f4e, 0e6d108, 23b0e4e): app/boot.js (non-blocking React load, SRI, unpkg fallback, no inline
+  scripts, CSP hashes dropped); CTF board beside list (desktop) / sticky above list capped at 28vh (phone);
+  aria-current + spoken explored state; cleared body ice blue; Register left-aligned with reunited bird; eyebrows only
+  on arenas; partners as one honest line (no slot counts, no hatching); phone header Sections button; dock split into
+  label + next button; menu navigation focuses the target section; phone intro 1.8H.
+- Final reviews: design critic reports no remaining high/medium issues beyond those fixed in 23b0e4e; a11y/perf
+  reviewer confirms boot.js failure path and CSP; remaining items below are low.
+
+## Final measurements (Chromium emulation, fast Windows PC, localhost; NOT a real Android phone)
+390x844, baseline worktree vs current, same session:
+- Page height 20,137 -> ~15,000px; DOM nodes 746 -> 573; transfer 192 -> 155KB.
+- Idle rAF/s past the hero: 112-174 -> 0. Scroll pass p50/p90: 17.5/18.2ms -> 16.7/16.8ms.
+- Warm-cache load: FCP 144 -> 44ms (static fallback paints before React), LCP 144 -> 116ms, DCL 101 -> 20ms.
+
+## Known limitations / next
+- Not tested on a real low-end Android phone; numbers above are emulation on a fast PC.
+- Sessions keeps its "Expert sessions" label (it anchors the two-column header on the light section).
+- Reduced motion: hero shows the static first scene; scene-5 hero buttons stay hidden (header Register and the
+  sections below remain available).
+- Google Fonts stylesheet is still render-blocking; hero pieces keep will-change after the hero.
+- Dock still hides on scroll down (menu now also reachable from the header on phones).
+- Baseline worktree for A/B lives at ../cf-2027-baseline (remove with `git worktree remove ../cf-2027-baseline`).
