@@ -289,6 +289,7 @@ class t extends window.DCLogic {
         name: t,
         h: a,
         cols: i,
+        open: 1 === e ? "Open for 2027" : e + " places open",
         slots: Array.from({ length: e }, (t, a) => ({
           d: (0.12 + 0.07 * a).toFixed(2),
           label: 1 === e ? "Open for 2027" : "Open",

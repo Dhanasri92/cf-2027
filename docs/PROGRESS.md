@@ -27,13 +27,26 @@ Read this first after a context reset. Branch: `feat/conclave-arenas` (from `fix
 Screenshots: `docs/shots/before-*.jpg`. Measured in the Claude desktop browser pane (Chromium, emulated viewport,
 fast Windows PC — NOT a real Android phone).
 - 1440×900 warm scroll pass: p50 16.7ms, p90 16.8ms, 2–3 frames >33ms, one 333ms hitch. Transfer 165KB, 22 requests, DOM 810.
-- 390×844: page height 20,137px (~24 screens). Scroll p50 16.7, p90 16.8–16.9, 1–3 frames >33ms. Idle rAF/s ≤5.
+- 390×844: page height 20,137px (~24 screens). Scroll p50 16.7, p90 16.8–16.9, 1–3 frames >33ms.
+- Idle rAF/s: first reading (≤5) was an artefact of a throttled pane. Re-measured A/B against a baseline worktree
+  (`../cf-2027-baseline`, launch config `cf-2027-baseline`, port 5175) under identical conditions: baseline ≈114/s at
+  top and schedule, 174/s at CTF (hero tick + dust loop never stop; CTF canvas loop on top).
 - Weaknesses: CTF top half mostly empty on desktop; category list is hover-only (no touch/keyboard); network canvas
   barely visible on desktop; 3× "To be announced" cells. Hackathon blobs read as generic filler, phone version is a
   block mosaic; three identical dashed "Theme to be announced" cards; repeated TBA across event/schedule/sessions.
 
 ## Log
 - Split app.js → src/ + tools/build.mjs (verified identical templates/classes).
+- Round 1 (2bbac86): CTF = left wing with categories as buttons; Hackathon = right wing assembly in pinned stage;
+  festival→conclave; TBA consolidation (schedule rows, speaker circles, theme cards, essentials). Critic: CTF lost its
+  CTF subject (wing ≠ flags), feedback off-screen, half-body reads as "X", template repetition (eyebrows, rails).
+  Perf/a11y: hero loops forever, dim steps 1.95:1, vh jump on Android, full re-render on scroll state, dialog focus.
+- Round 2 (aa21265): capture board (hatched → explored white → cleared body), ghost opposite wings, board+list same
+  row, phone mini board; hero loops pause off-screen (idle rAF 114/s → 0 past the hero); rail + numbered eyebrows
+  removed; step floor 0.7; earlier reveals + focus-within; vh threshold; shouldComponentUpdate; menu focus trap and
+  restore; dock label; register email; static fallback. Phone page 20,137 → 16,826px.
+- Rejected: drop "Think. Break. Solve." (club's own slogan, in og metadata); radio pattern for categories (buttons
+  are open-and-mark actions, aria-pressed kept).
 
 ## Next
-- Implement CTF + Hackathon rebuild; conclave wording; consolidate TBA; review rounds.
+- Round 2 reviews pending; then final verification (widths 360/390/768/1440, reduced motion, keyboard, CSP, perf A/B).
