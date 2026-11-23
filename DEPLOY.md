@@ -13,12 +13,8 @@ vercel.json         security headers (CSP etc.) and cache headers
 Vercel compresses `app/app.js` on the fly, so it is kept readable in the repo.
 
 ## Editing notes
-- Templates live as strings in `window.__COMPS.Main.tpl` / `window.__COMPS.Sections.tpl`;
-  `{{path}}` bindings resolve against each class's `renderVals()`.
-- Any new inline `<script>` in `index.html` needs its sha256 added to the CSP `script-src`
-  in `vercel.json`, or the browser will block it. New third-party origins need adding there too.
-- If the React version changes, update both the URLs and the `integrity` hashes (same hash for
-  jsDelivr and unpkg, since they serve the same npm file).
+
+Edit the separate templates, styles, and logic in `src/`, then run `node tools/build.mjs` and commit its generated files. The bootstrap loads the application as a same-origin external script so the existing CSP applies. Keep the CDN fallback URLs and integrity hashes paired if React is updated.
 
 ## Protected preview (recommended before any production release)
 The folder is linked to the Vercel project `cf-2027` (`.vercel/project.json`, not committed).

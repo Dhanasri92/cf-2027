@@ -1,154 +1,130 @@
-const t = React.createElement,
-  e = {
-    onclick: "onClick",
-    onmouseenter: "onMouseEnter",
-    onmouseleave: "onMouseLeave",
-    onmousemove: "onMouseMove",
-    onscroll: "onScroll",
-    onfocus: "onFocus",
-    onblur: "onBlur",
-    onkeydown: "onKeyDown",
-    ontouchstart: "onTouchStart",
-    ontouchmove: "onTouchMove",
-    ontouchend: "onTouchEnd",
-    onwheel: "onWheel",
-  },
-  a = {
-    class: "className",
-    for: "htmlFor",
-    tabindex: "tabIndex",
-    fetchpriority: "fetchPriority",
-    "stroke-width": "strokeWidth",
-    "stroke-dasharray": "strokeDasharray",
-    viewbox: "viewBox",
-    crossorigin: "crossOrigin",
-    draggable: "draggable",
-    role: "role",
-  },
-  i = { img: 1, br: 1, input: 1, hr: 1, meta: 1, link: 1, path: 1, circle: 1 },
-  s = {};
-function o(t, e) {
-  if ("true" === (t = t.trim())) return !0;
-  if ("false" === t) return !1;
-  if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
-  let a = e;
-  for (const e of t.split(".")) {
-    if (null == a) return;
-    a = a[e];
+// Template runtime for the .dc.html components (readable replacement for the original runtime.min.js).
+//
+// A component is window.__CLS[name] (a React class with renderVals()) plus window.__COMPS[name].tpl (an HTML string).
+// Supported template syntax: {{path.to.value}} in text and attributes, <sc-for list as>, <sc-if value>,
+// <dc-import name="Other" prop="...">. Event attributes (onClick, ...) take functions; style is a CSS string.
+//
+// Changes from the original:
+//  - Keys come from the element's position in the TEMPLATE, not in the rendered output. Before, an <sc-if> that
+//    switched off shifted every later sibling's key, so React matched the wrong nodes (the desktop rail stayed in
+//    the DOM on phones, stale, on top of the emblem).
+//  - Parsed style objects are cached by their string, so an unchanged style is the same object between renders and
+//    React skips diffing it. (Most styles are static or change rarely; per-frame motion is written via CSS vars.)
+(function () {
+  const h = React.createElement;
+  const EVENTS = { onclick: 'onClick', onmouseenter: 'onMouseEnter', onmouseleave: 'onMouseLeave', onmousemove: 'onMouseMove', onscroll: 'onScroll', onfocus: 'onFocus', onblur: 'onBlur', onkeydown: 'onKeyDown', ontouchstart: 'onTouchStart', ontouchmove: 'onTouchMove', ontouchend: 'onTouchEnd', onwheel: 'onWheel', onsubmit: 'onSubmit', oninput: 'onInput', onchange: 'onChange' };
+  const ATTRS = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', fetchpriority: 'fetchPriority', 'stroke-width': 'strokeWidth', 'stroke-dasharray': 'strokeDasharray', 'stroke-linecap': 'strokeLinecap', viewbox: 'viewBox', autocomplete: 'autoComplete', autocapitalize: 'autoCapitalize', spellcheck: 'spellCheck', novalidate: 'noValidate', crossorigin: 'crossOrigin', draggable: 'draggable', role: 'role' };
+  const VOID = { img: 1, br: 1, input: 1, hr: 1, meta: 1, link: 1, path: 1, circle: 1 };
+  const parsed = {};
+
+  function lookup(expr, scope) {
+    expr = expr.trim();
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+    let v = scope;
+    for (const k of expr.split('.')) { if (v == null) return undefined; v = v[k]; }
+    return v;
   }
-  return a;
-}
-function n(t, e) {
-  const a = /^\{\{([^}]+)\}\}$/.exec(t.trim());
-  return a
-    ? o(a[1], e)
-    : t.replace(/\{\{([^}]+)\}\}/g, (t, a) => {
-        const i = o(a, e);
-        return null == i ? "" : String(i);
+  function interp(str, scope) {
+    const whole = /^\{\{([^}]+)\}\}$/.exec(str.trim());
+    if (whole) return lookup(whole[1], scope);
+    return str.replace(/\{\{([^}]+)\}\}/g, (m, e) => { const v = lookup(e, scope); return v == null ? '' : String(v); });
+  }
+
+  const styleCache = new Map();
+  function parseStyle(css) {
+    let out = styleCache.get(css);
+    if (out) return out;
+    out = {};
+    css.split(';').forEach((decl) => {
+      const i = decl.indexOf(':');
+      if (i < 0) return;
+      let k = decl.slice(0, i).trim();
+      const v = decl.slice(i + 1).trim();
+      if (!k) return;
+      if (!k.startsWith('--')) k = k.replace(/^-webkit-/, 'Webkit-').replace(/-([a-z])/g, (m, c) => c.toUpperCase());
+      out[k] = v;
+    });
+    if (styleCache.size > 4000) styleCache.clear(); // bounded: per-frame values would otherwise grow it forever
+    styleCache.set(css, out);
+    return out;
+  }
+
+  const classes = {};
+  function component(name) {
+    if (classes[name]) return classes[name];
+    const C = window.__CLS[name];
+    C.prototype.render = function () {
+      const out = children(templateBody(name), this.renderVals(), 'k');
+      return out.length === 1 ? out[0] : h(React.Fragment, null, ...out);
+    };
+    return (classes[name] = C);
+  }
+  function templateBody(name) {
+    if (!parsed[name]) parsed[name] = new DOMParser().parseFromString('<body>' + window.__COMPS[name].tpl + '</body>', 'text/html').body;
+    return parsed[name];
+  }
+
+
+  // Render a template node's children. `prefix` makes keys unique and stable per template position.
+  function children(parent, scope, prefix) {
+    const out = [];
+    const nodes = parent.childNodes;
+    for (let idx = 0; idx < nodes.length; idx++) {
+      const r = node(nodes[idx], scope, prefix + '.' + idx);
+      if (r == null) continue;
+      if (Array.isArray(r)) { for (const x of r) out.push(x); } else out.push(r);
+    }
+    return out;
+  }
+
+  function node(n, scope, key) {
+    if (n.nodeType === 3) {
+      const t = n.nodeValue;
+      if (!t.trim()) return null;
+      return t.indexOf('{{') >= 0 ? interp(t, scope) : t;
+    }
+    if (n.nodeType !== 1) return null;
+    const tag = n.tagName.toLowerCase();
+
+    if (tag === 'sc-for') {
+      const list = interp(n.getAttribute('list'), scope) || [];
+      const as = n.getAttribute('as');
+      const out = [];
+      list.forEach((item, i) => {
+        const sub = Object.assign({}, scope, { [as]: item, $index: i });
+        for (const x of children(n, sub, key + ':' + i)) out.push(x);
       });
-}
-function r(t) {
-  const e = {};
-  return (
-    t.split(";").forEach((t) => {
-      const a = t.indexOf(":");
-      if (a < 0) return;
-      let i = t.slice(0, a).trim();
-      const s = t.slice(a + 1).trim();
-      i &&
-        (i.startsWith("--") ||
-          (i = i
-            .replace(/^-webkit-/, "Webkit-")
-            .replace(/-([a-z])/g, (t, e) => e.toUpperCase())
-            .replace(/^Webkit/, "Webkit")),
-        (e[i] = s));
-    }),
-    e
-  );
-}
-const l = {};
-function p(e) {
-  if (l[e]) return l[e];
-  const a = window.__CLS[e];
-  return (
-    (a.prototype.render = function () {
-      const a = this.renderVals(),
-        i = c(
-          (function (t) {
-            if (s[t]) return s[t];
-            const e = new DOMParser().parseFromString(
-              "<body>" + window.__COMPS[t].tpl + "</body>",
-              "text/html",
-            );
-            return (s[t] = e.body);
-          })(e),
-          a,
-        );
-      return 1 === i.length ? i[0] : t(React.Fragment, null, ...i);
-    }),
-    (l[e] = a)
-  );
-}
-function c(s, o) {
-  const l = [];
-  return (
-    s.childNodes.forEach((s) => {
-      const d = (function (s, o) {
-        if (3 === s.nodeType) {
-          const t = s.nodeValue;
-          return t.trim() ? (t.indexOf("{{") >= 0 ? n(t, o) : t) : null;
-        }
-        if (1 !== s.nodeType) return null;
-        const l = s.tagName.toLowerCase();
-        if ("sc-for" === l) {
-          const t = n(s.getAttribute("list"), o) || [],
-            e = s.getAttribute("as"),
-            a = [];
-          return (
-            t.forEach((t, i) => {
-              const n = Object.assign({}, o, { [e]: t, $index: i });
-              c(s, n).forEach((t, e) =>
-                a.push(t && t.$$typeof ? React.cloneElement(t, { key: i + "-" + e }) : t),
-              );
-            }),
-            a
-          );
-        }
-        if ("sc-if" === l) return n(s.getAttribute("value"), o) ? c(s, o) : null;
-        if ("dc-import" === l) {
-          const e = {};
-          for (const t of s.attributes)
-            "name" === t.name ||
-              t.name.startsWith("hint-") ||
-              (e[t.name.replace(/-([a-z])/g, (t, e) => e.toUpperCase())] = n(t.value, o));
-          return t(p(s.getAttribute("name")), e);
-        }
-        const d = {};
-        for (const t of s.attributes) {
-          let i = t.name;
-          const s = n(t.value, o);
-          i.startsWith("on") && e[i]
-            ? "function" == typeof s && (d[e[i]] = s)
-            : "style" !== i
-              ? "ref" !== i
-                ? ((i = a[i] || i), (d[i] = s))
-                : s && (d.ref = s)
-              : (d.style = r(String(s)));
-        }
-        const h = i[l] ? [] : c(s, o);
-        return t(l, d, ...h);
-      })(s, o);
-      null != d && (Array.isArray(d) ? d.forEach((t) => l.push(t)) : l.push(d));
-    }),
-    l.map((t, e) =>
-      t && "object" == typeof t && t.$$typeof && null == t.key
-        ? React.cloneElement(t, { key: "k" + e })
-        : t,
-    )
-  );
-}
-(window.__mount = function () {
-  const e = p("Main");
-  ReactDOM.createRoot(document.getElementById("app")).render(t(e, window.__PROPS || {}));
-}),
+      return out;
+    }
+    if (tag === 'sc-if') return interp(n.getAttribute('value'), scope) ? children(n, scope, key + '?') : null;
+    if (tag === 'dc-import') {
+      const props = { key };
+      for (const a of n.attributes) {
+        if (a.name === 'name' || a.name.startsWith('hint-')) continue;
+        props[a.name.replace(/-([a-z])/g, (m, c) => c.toUpperCase())] = interp(a.value, scope);
+      }
+      return h(component(n.getAttribute('name')), props);
+    }
+
+    const props = { key };
+    for (const a of n.attributes) {
+      let name = a.name;
+      const v = interp(a.value, scope);
+      if (name.startsWith('on') && EVENTS[name]) { if (typeof v === 'function') props[EVENTS[name]] = v; }
+      else if (name === 'style') props.style = parseStyle(String(v));
+      else if (name === 'ref') { if (v) props.ref = v; }
+      else { name = ATTRS[name] || name; props[name] = v; }
+    }
+    const kids = VOID[tag] ? [] : children(n, scope, key);
+    return h(tag, props, ...kids);
+  }
+
+  window.__mount = function () {
+    const root = ReactDOM.createRoot(document.getElementById('app'));
+    window.__cfRoot = root; // the boot script unmounts it if startup fails
+    root.render(h(component('Main'), window.__PROPS || {}));
+  };
   window.__mount();
+})();
