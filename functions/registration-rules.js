@@ -3,12 +3,18 @@ export const tracks = Object.freeze({
   hackathon: { name: 'Hackathon', min: 3, max: 5 },
 });
 export const feePerMember = 500;
+export const paymentUtrLength = 12;
+export const paymentUtrError = 'Enter the 12-digit UTR ID from your payment app.';
 export const teamNameMinimum = 3;
 export const degrees = ['B.Tech', 'B.E.', 'B.Sc.', 'BCA', 'B.Com', 'BBA', 'B.A.', 'M.Tech', 'M.E.', 'M.Sc.', 'MCA', 'MBA', 'M.A.', 'Diploma', 'Ph.D.', 'Other'];
 export const years = ['1', '2', '3', '4', '5', '6+'];
 
 const clean = (value) => typeof value === 'string' ? value.trim() : '';
 const memberFields = ['name', 'email', 'phone', 'institution', 'year', 'degree', 'degreeOther', 'department'];
+
+export function isPaymentUtr(value) {
+  return typeof value === 'string' && value.length === paymentUtrLength && /^[0-9]+$/.test(value);
+}
 
 export function validateRegistration(input = {}) {
   const { track, teamSize } = input;
