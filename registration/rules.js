@@ -1,0 +1,46 @@
+export const tracks = Object.freeze({
+  ctf: { name: 'Capture The Flag', min: 1, max: 3 },
+  hackathon: { name: 'Hackathon', min: 3, max: 5 },
+});
+export const feePerMember = 500;
+export const teamNameMinimum = 3;
+export const degrees = ['B.Tech', 'B.E.', 'B.Sc.', 'BCA', 'B.Com', 'BBA', 'B.A.', 'M.Tech', 'M.E.', 'M.Sc.', 'MCA', 'MBA', 'M.A.', 'Diploma', 'Ph.D.', 'Other'];
+export const years = ['1', '2', '3', '4', '5', '6+'];
+
+const clean = (value) => typeof value === 'string' ? value.trim() : '';
+const memberFields = ['name', 'email', 'phone', 'institution', 'year', 'degree', 'degreeOther', 'department'];
+
+export function validateRegistration(input = {}) {
+  const { track, teamSize } = input;
+  const teamName = clean(input.teamName);
+  const members = Array.isArray(input.members) ? input.members : [];
+  const errors = {};
+  const limits = Object.hasOwn(tracks, track) ? tracks[track] : null;
+  if (!limits) errors.track = 'Choose CTF or Hackathon.';
+  if (!limits || !Number.isInteger(teamSize) || teamSize < limits.min || teamSize > limits.max || teamSize !== members.length) {
+    errors.teamSize = limits ? `Enter ${limits.min}–${limits.max} team members.` : 'Choose a track first.';
+  }
+  if (teamName.length < teamNameMinimum || teamName.length > 80) errors.teamName = `Use ${teamNameMinimum}–80 characters for the team name.`;
+
+  const seen = new Set();
+  const normalized = members.slice(0, 5).map((raw, index) => {
+    const member = Object.fromEntries(memberFields.map((name) => [name, clean(raw?.[name])]));
+    const invalid = (name, message) => { errors[`member-${index}-${name}`] = message; };
+    for (const field of ['name', 'institution', 'department']) {
+      if (member[field].length < 2 || member[field].length > 120) invalid(field, 'Enter 2–120 characters.');
+    }
+    member.email = member.email.toLowerCase();
+    if (member.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(member.email)) invalid('email', 'Enter a valid email address.');
+    else if (seen.has(member.email)) invalid('email', 'This email is already used by a team member.');
+    seen.add(member.email);
+    const digits = member.phone.replace(/\D/g, '');
+    if (!/^\+?[\d\s()-]+$/.test(member.phone) || member.phone.length > 32 || digits.length < 10 || digits.length > 15) invalid('phone', 'Enter a phone number with 10–15 digits.');
+    if (!years.includes(member.year)) invalid('year', 'Select a year of study.');
+    if (!degrees.includes(member.degree)) invalid('degree', 'Select a degree type.');
+    if (member.degree === 'Other') {
+      if (member.degreeOther.length < 2 || member.degreeOther.length > 80) invalid('degreeOther', 'Enter your degree (2–80 characters).');
+    } else member.degreeOther = '';
+    return member;
+  });
+  return { errors, value: { track, teamSize, teamName, members: normalized } };
+}

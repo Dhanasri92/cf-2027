@@ -156,7 +156,7 @@ class Component extends DCLogic {
           l(t('  hackathon  ', 'cft-p'), 'the Hackathon'),
           l(t('  venue      ', 'cft-p'), 'where to find us'),
           l(t('  dates      ', 'cft-p'), 'event dates'),
-          l(t('  register   ', 'cft-p'), 'how to register interest'),
+          l(t('  register   ', 'cft-p'), 'how to register'),
           l(t('  contact    ', 'cft-p'), 'who to reach'),
           l(t('  socials    ', 'cft-p'), 'where to follow'),
           l(t('  ls         ', 'cft-p'), 'list page sections and files'),
@@ -206,8 +206,7 @@ class Component extends DCLogic {
         break;
       case 'register':
         out = [
-          l('Registrations open soon.'),
-          l('Register your interest: ', this.lk('ddc@cbit.ac.in', 'mailto:ddc@cbit.ac.in')),
+          l('Registration: ', this.lk('Open registration', '/registration/')),
           l('Follow for updates: ', this.lk('instagram.com/ddc_cbit', 'https://www.instagram.com/ddc_cbit/'))
         ];
         break;
