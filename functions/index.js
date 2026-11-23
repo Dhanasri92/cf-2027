@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { initializeApp } from 'firebase-admin/app';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { onRequest } from 'firebase-functions/v2/https';
-import { feePerMember, validateRegistration } from './registration-rules.js';
+import { feePerMember, isPaymentUtr, paymentUtrError, validateRegistration } from './registration-rules.js';
 
 initializeApp();
 const db = getFirestore();
@@ -68,8 +68,8 @@ async function status(key) {
 }
 
 async function recordPayment(key, body) {
-  const reference = typeof body?.transactionReference === 'string' ? body.transactionReference.replace(/\s+/g, '').toUpperCase() : '';
-  if (!/^[A-Z0-9]{8,36}$/.test(reference)) return [400, { error: 'Enter the 8–36 character payment reference.' }];
+  const reference = body?.transactionReference;
+  if (!isPaymentUtr(reference)) return [400, { error: paymentUtrError }];
   const record = db.collection('registrations').doc(digest(key));
   const claim = db.collection('paymentReferences').doc(digest(reference));
   return db.runTransaction(async (tx) => {

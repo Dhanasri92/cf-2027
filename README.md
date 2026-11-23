@@ -7,7 +7,7 @@ CyberFest 2027 is a cybersecurity conclave hosted by the Digital Defence Club at
 Install Git and Node.js 22 LTS, then run:
 
 ```sh
-git clone --branch codex/firebase-registration https://github.com/Kritt29/cf-2027.git
+git clone https://github.com/Kritt29/cf-2027.git
 cd cf-2027
 node tools/serve.mjs
 ```
@@ -30,7 +30,7 @@ node tools/seed-registration.mjs
 node tools/serve.mjs 4194 --registration
 ```
 
-Open [the full local preview](http://127.0.0.1:4194/) or go directly to [registration](http://127.0.0.1:4194/registration/). Use made-up participant details and an unused transaction reference such as `DEMO20270001`. The test QR cannot take payments. Review test registrations in the [Firestore emulator](http://127.0.0.1:4407/firestore). Emulator data is temporary. Run the seed command again after restarting it.
+Open [the full local preview](http://127.0.0.1:4194/) or go directly to [registration](http://127.0.0.1:4194/registration/). Use made-up participant details and an unused 12-digit transaction reference (UTR ID) such as `012345678901`. The test QR cannot take payments. Review test registrations in the [Firestore emulator](http://127.0.0.1:4407/firestore). Emulator data is temporary. Run the seed command again after restarting it.
 
 On Windows, if PowerShell blocks the npm scripts, use `npm.cmd` and `npx.cmd` in the commands above. If registration reports a connection error, check that the emulator is still running and that you opened port **4194**.
 

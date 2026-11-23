@@ -1,4 +1,4 @@
-import { degrees, feePerMember, tracks, validateRegistration, years } from './rules.js';
+import { degrees, feePerMember, isPaymentUtr, paymentUtrError, paymentUtrLength, tracks, validateRegistration, years } from './rules.js';
 
 const form = document.querySelector('#registration-form');
 const content = document.querySelector('#step-content');
@@ -162,8 +162,17 @@ function payment(view) {
   if (config.demo) copy.append(element('p', { class: 'test' }, 'Test QR · Do not pay'));
   copy.append(element('p', { class: 'amount' }, rupees.format(receipt.amount)),
     element('p', {}, `Pay this amount to ${config.payee} in one transaction.`),
-    element('p', { class: 'hint' }, 'After paying, come back to this page and enter the transaction reference (UTR) from your payment app.'));
-  field(copy, { name: 'transactionReference', label: 'Transaction reference', max: 36, value: state.transactionReference, autocomplete: 'off', change: (v) => { state.transactionReference = v; } });
+    element('p', { class: 'hint' }, 'After paying, return here to submit your payment reference.'));
+  field(copy, {
+    name: 'transactionReference',
+    label: 'Transaction reference (UTR ID)',
+    hint: 'Enter exactly 12 digits from your payment app.',
+    inputmode: 'numeric',
+    max: paymentUtrLength,
+    value: state.transactionReference,
+    autocomplete: 'off',
+    change: (value) => { state.transactionReference = value; },
+  });
   pay.append(frame, copy);
   view.append(pay);
 }
@@ -256,9 +265,9 @@ form.addEventListener('submit', (event) => {
   if (busy || state.step === 0) return;
   if (state.step === 4) {
     if (!state.config?.open || state.receipt.status !== 'awaiting_payment') return;
-    const reference = (state.transactionReference || '').replace(/\s+/g, '');
-    if (!/^[A-Z0-9]{8,36}$/i.test(reference)) {
-      validationErrors({ transactionReference: 'Enter the 8–36 character reference, letters and numbers only.' });
+    const reference = state.transactionReference;
+    if (!isPaymentUtr(reference)) {
+      validationErrors({ transactionReference: paymentUtrError });
       return;
     }
     run(async () => { state.receipt = await request('payment', { transactionReference: reference }); state.transactionReference = ''; go(4); });
