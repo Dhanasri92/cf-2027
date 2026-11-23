@@ -212,7 +212,7 @@ class Component extends DCLogic {
         break;
       case 'contact':
         out = [
-          l('Email: ', this.lk('ddc@cbit.ac.in', 'mailto:ddc@cbit.ac.in')),
+          l('Email: ', this.lk('ccc@gmail.com', 'mailto:ccc@gmail.com')),
           l('Ms. P. Kiranmaie: ', this.lk('+91 90323 15262', 'tel:+919032315262')),
           l('Dr. Ramu Kuchipudi: ', this.lk('+91 99599 83801', 'tel:+919959983801'))
         ];
