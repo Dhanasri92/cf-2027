@@ -120,8 +120,7 @@ function memberForms(view) {
     const add = (name, label, extra = {}) => field(fields, { ...extra, name: `member-${i}-${name}`, label, value: member[name], change: (v) => { member[name] = v; extra.change?.(v); } });
     add('name', 'Full name', { max: 120, autocomplete: i === 0 ? 'name' : 'off' });
     add('email', 'Email address', { type: 'email', max: 254, autocomplete: i === 0 ? 'email' : 'off', inputmode: 'email' });
-    add('phone', 'Phone number', { type: 'tel', max: 32, autocomplete: i === 0 ? 'tel' : 'off', inputmode: 'tel' });
-    add('institution', 'College or institution', { max: 120, autocomplete: i === 0 ? 'organization' : 'off' });
+    add('phone', 'Phone number', { type: 'tel', max: 32, autocomplete: i === 0 ? 'tel' : 'off', inputmode: 'numeric' });    add('institution', 'College or institution', { max: 120, autocomplete: i === 0 ? 'organization' : 'off' });
     add('year', 'Year of study', { choices: years });
     let other;
     const degree = add('degree', 'Degree', { choices: degrees, change: (v) => {

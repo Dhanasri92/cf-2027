@@ -39,8 +39,9 @@ export function validateRegistration(input = {}) {
     if (member.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(member.email)) invalid('email', 'Enter a valid email address.');
     else if (seen.has(member.email)) invalid('email', 'This email is already used by a team member.');
     seen.add(member.email);
-    const digits = member.phone.replace(/\D/g, '');
-    if (!/^\+?[\d\s()-]+$/.test(member.phone) || member.phone.length > 32 || digits.length < 10 || digits.length > 15) invalid('phone', 'Enter a phone number with 10–15 digits.');
+    if (!member.phone) invalid('phone', 'Enter a 10-digit phone number.');
+    else if (!/^[0-9]+$/.test(member.phone)) invalid('phone', 'Use digits only, without the country code, spaces or dashes.');
+    else if (member.phone.length !== 10) invalid('phone', `You entered ${member.phone.length} digit${member.phone.length === 1 ? '' : 's'}. Enter exactly 10.`);
     if (!years.includes(member.year)) invalid('year', 'Select a year of study.');
     if (!degrees.includes(member.degree)) invalid('degree', 'Select a degree type.');
     if (member.degree === 'Other') {
