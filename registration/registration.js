@@ -56,8 +56,9 @@ function field(parent, { name, label, value = '', type = 'text', choices, max, c
     change?.(control.value);
   });
   box.append(element('label', { for: name }, label));
+  box.append(control);
   if (hint) box.append(element('span', { class: 'hint', id: `${name}-hint` }, hint));
-  box.append(control, error);
+  box.append(error);
   parent.append(box);
   return box;
 }
