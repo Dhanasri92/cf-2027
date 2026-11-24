@@ -127,7 +127,7 @@ class Component extends DCLogic {
     this.probeOff = () => { if (this.state.probe) this.setState({ probe: false }); };
     this.ctaOff = () => this.setState({ cta: false });
     this.copyFns = {};
-    this.copyMail = () => this.copyText('ccc@gmail.com', 'the email address');
+    this.copyMail = () => this.copyText('ccc@cbit.ac.in', 'the email address');
     this.faqT = [0, 1, 2, 3, 4, 5].map((i) => () => { const f = Object.assign({}, this.state.faq); f[i] = !f[i]; this.setState({ faq: f }); });
     this.setCtfCv = (el) => { this.ctfCv = el; };
     this.setHkCv = (el) => { this.hkCv = el; };
@@ -683,9 +683,9 @@ class Component extends DCLogic {
       ['Who can take part?', 'CyberFest brings students from across the country to one campus. Eligibility and team rules will be published with registration.'],
       ['What can I take part in?', 'Two competitions, Capture The Flag and the Hackathon, with workshops planned alongside them. CTF teams have 1–3 members and Hackathon teams have 3–5. See the Hackathon section for its eight themes. Each competition has a ₹1,00,000 prize pool. Formats are still to be announced.'],
       ['Where will it take place?', 'At Chaitanya Bharathi Institute of Technology (CBIT), Gandipet, Hyderabad, Telangana 500075. Halls and labs for each track will be announced.'],
-      ['Can my organisation partner with CyberFest?', 'Yes. Partnership opportunities for 2027 are open; write to ccc@gmail.com with “CyberFest 2027 partnership” in the subject.']
+      ['Can my organisation partner with CyberFest?', 'Yes. Partnership opportunities for 2027 are open; write to ccc@cbit.ac.in with “CyberFest 2027 partnership” in the subject.']
     ];
-    const FL = [['Follow DDC on Instagram', 'https://www.instagram.com/ddc_cbit/'], ['Email ccc@gmail.com', 'mailto:ccc@gmail.com?subject=CyberFest%202027%20%E2%80%94%20registration%20question'], null, null, ['Open in Google Maps', 'https://www.google.com/maps/search/?api=1&query=Chaitanya+Bharathi+Institute+of+Technology+Hyderabad'], ['Write about a partnership', 'mailto:ccc@gmail.com?subject=CyberFest%202027%20partnership']];
+    const FL = [['Follow DDC on Instagram', 'https://www.instagram.com/ddc_cbit/'], ['Email ccc@cbit.ac.in', 'mailto:ccc@cbit.ac.in?subject=CyberFest%202027%20%E2%80%94%20registration%20question'], null, null, ['Open in Google Maps', 'https://www.google.com/maps/search/?api=1&query=Chaitanya+Bharathi+Institute+of+Technology+Hyderabad'], ['Write about a partnership', 'mailto:ccc@cbit.ac.in?subject=CyberFest%202027%20partnership']];
     const faqs = FQ.map((f, i) => { const o = !!(st.faq && st.faq[i]), L = FL[i]; return { link: L ? L[0] : '', href: L ? L[1] : '#', target: L && /^https/.test(L[1]) ? '_blank' : '_self', linkDisp: L ? 'inline-flex' : 'none', tab: o ? 0 : -1, q: f[0], a: f[1], bid: 'faq-q' + i, pid: 'faq-a' + i, open: o ? 'true' : 'false', vis: o ? 'visible' : 'hidden', rows: o ? '1fr' : '0fr', rot: o ? 45 : 0, d: (0.05 + i * 0.05).toFixed(2), toggle: this.faqT[i] }; });
     const footContacts = contacts.filter((c) => c.has).map((c) => ({ name: c.name, phone: c.phone, href: c.href, aria: c.aria }));
     const ct = { cols: big ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)' };
