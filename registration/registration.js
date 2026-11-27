@@ -96,8 +96,7 @@ function pickTrack(view) {
       element('span', { class: 'size' }, element('b', {}, size), 'members per team'), element('span', { class: 'go', 'aria-hidden': 'true' }, '→'));
     list.append(option);
   }
-  const workshop = element('div', { class: 'workshop' }, element('p', { style: 'margin:0' }, element('strong', {}, 'Workshop'), 'Registration details are coming soon.'), element('span', { class: 'tag' }, 'Coming soon'));
-  view.append(list, workshop);
+  view.append(list);
 }
 
 function team(view) {
