@@ -1668,7 +1668,7 @@ class Component extends DCLogic {
     });
     // Organising committee and contacts. Names, roles and numbers come only from confirmed sources:
     // the DDC President's brief (Koushik Ram Reddy, Dr. Ramu Kuchipudi and his number) and the CyberFest 2026 site
-    // (faculty coordinators, the 2026 student committee and Ms. P. Kiranmaie's number). Nothing here is inferred.
+    // (faculty coordinators and Ms. P. Kiranmaie's number). Nothing here is inferred.
     const big = l || m;
     const cm = { cols: l ? '220px minmax(0, 1fr)' : 'minmax(0, 1fr)', row: xs || s ? 'minmax(0, 1fr)' : 'minmax(0, 1.1fr) minmax(0, 1fr)', labelPad: l ? 22 : 0 };
     const grp = (label, note, people, prev) => ({ label: label, note: note, noteDisp: note ? 'block' : 'none', labelColor: prev ? '#999895' : '#F0F0EB',
@@ -1677,7 +1677,6 @@ class Component extends DCLogic {
     const committee = [
       grp('Faculty', '', [['Dr. Ramu Kuchipudi', 'Faculty contact'], ['Ms. P. Kiranmaie', 'Faculty Coordinator'], ['Ms. Kavitha Agarwal', 'Faculty Coordinator']], false),
       grp('Digital Defence Club', '', [['Koushik Ram Reddy', 'President, Digital Defence Club (DDC)'], ['Khyathi Mallula', 'Vice President, Digital Defence Club (DDC)']], false),
-      grp('CyberFest 2026', 'Student committee of the previous edition', [['Pradeep Majji', 'President, DDC'], ['Vasanthadithya', 'Vice-President, DDC'], ['Sai Madhav', 'Executive Board Head, DDC']], true)
     ];
     const C = [
       ['Ms. P. Kiranmaie', 'Faculty Coordinator', '+91 90323 15262'],
