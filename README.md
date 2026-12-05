@@ -9,10 +9,10 @@ Install Git and Node.js 22 LTS, then run:
 ```sh
 git clone https://github.com/Kritt29/cf-2027.git
 cd cf-2027
-node tools/serve.mjs
+npm start
 ```
 
-Open [CyberFest locally](http://127.0.0.1:5174/). The site files come ready to serve. The basic preview needs no package install or Firebase account. Internet access is needed for the CDN assets. If port 5174 is busy, run `node tools/serve.mjs 4193` and open port 4193 instead. Press Ctrl+C to stop the server.
+Open [CyberFest locally](http://127.0.0.1:5174/). The site files come ready to serve. The basic preview needs no package install or Firebase account. Internet access is needed for the CDN assets. If port 5174 is busy, run `npm start -- 4193` and open port 4193 instead. Press Ctrl+C to stop the server.
 
 ## Try registration locally
 
@@ -27,7 +27,7 @@ The first run downloads the local emulator and needs internet access. No Firebas
 
 ```sh
 node tools/seed-registration.mjs
-node tools/serve.mjs 4194 --registration
+npm run dev:registration
 ```
 
 Open [the full local preview](http://127.0.0.1:4194/) or go directly to [registration](http://127.0.0.1:4194/registration/). Use made-up participant details and an unused 12-digit transaction reference (UTR ID) such as `012345678901`. The test QR cannot take payments. Review test registrations in the [Firestore emulator](http://127.0.0.1:4407/firestore). Emulator data is temporary. Run the seed command again after restarting it.
